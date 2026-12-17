@@ -37,7 +37,7 @@ $ xdg-open http://localhost:5404
 
 ## Development
 
-The application is based on a TypeScript/Node.js backend and a Vue/JavaScript frontend. It uses Node.js 24 LTS and npm for package management. You also need sqlite3 for building a demo database. The repository contains a build command. You can install and run the Chronolog application locally in two steps:
+The application is based on a TypeScript/Node.js backend and a Vue/JavaScript frontend. It uses Node.js 26 LTS and npm for package management. You also need sqlite3 for building a demo database. The repository contains a build command. You can install and run the Chronolog application locally in two steps:
 
 ```
 ./build install

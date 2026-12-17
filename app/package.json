@@ -8,7 +8,7 @@
     "serve": "vite --host 127.0.0.1 --port 5403 --strictPort",
     "build": "vite build",
     "lint": "eslint --ext .js,.vue src tests vite.config.js playwright.config.js",
-    "test:unit": "vitest run",
+    "test:unit": "NODE_OPTIONS=--no-experimental-webstorage vitest run",
     "test:e2e": "playwright test"
   },
   "dependencies": {
