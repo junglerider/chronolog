@@ -1,8 +1,7 @@
 import { SingleTable } from '../src/SingleTable'
 import { createMockLogger } from './MockLogger'
 import { MockDatabase } from './MockDatabase'
-import { Request } from 'jest-express/lib/request'
-import { Response } from 'jest-express/lib/response'
+import { createRequest, createResponse } from 'jest-express'
 
 describe ('SingleTable', () => {
 
@@ -20,8 +19,9 @@ describe ('SingleTable', () => {
     logger = createMockLogger ()
     db = new MockDatabase ()
     instance = new SingleTable ('single_table', schema, db, logger)
-    request = new Request ()
-    response = new Response ()
+    request = createRequest ()
+    request.setBody ({})
+    response = createResponse ()
   })
 
   it ('should run a query with empty parameters and return 200 OK with JSON data if list() is called with no filters', done => {

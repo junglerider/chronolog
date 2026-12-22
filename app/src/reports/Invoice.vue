@@ -246,7 +246,19 @@ div#invoice {
 import api from '../services/api'
 import NumberFormat from '../services/NumberFormat'
 import TextBlock from '../components/TextBlock'
-import n2words  from 'n2words'
+import { toCardinal as englishToCardinal } from 'n2words/en'
+import { toCardinal as germanToCardinal } from 'n2words/de'
+import { toCardinal as frenchToCardinal } from 'n2words/fr'
+import { toCardinal as spanishToCardinal } from 'n2words/es'
+import { toCardinal as italianToCardinal } from 'n2words/it'
+
+const cardinalByLanguage = {
+  en: englishToCardinal,
+  de: germanToCardinal,
+  fr: frenchToCardinal,
+  es: spanishToCardinal,
+  it: italianToCardinal
+}
 
 export default {
 
@@ -279,16 +291,20 @@ export default {
       return orgNum.slice(0, 3) + '-' + orgNum.slice(3)
     },
     writtenAmount() {
-      const options = {lang: this.$getLanguage()}
       const grandTotal = Number(this.invoice.grand_total)
       if (!Number.isFinite(grandTotal)) {
         return ''
       }
+      const language = this.$getLanguage()
+      const toCardinal = cardinalByLanguage[language]
+      if (!toCardinal) {
+        throw new Error(`Unsupported number-to-words language: ${language}`)
+      }
       const amount = Math.floor(grandTotal)
       const hundredth = Math.floor((grandTotal - amount) * 100)
-      let writtenAmount = n2words(amount, options)
+      let writtenAmount = toCardinal(amount)
       if (hundredth > 0) {
-        writtenAmount += ' / ' + n2words(hundredth, options)
+        writtenAmount += ' / ' + toCardinal(hundredth)
       }
       return writtenAmount
     }

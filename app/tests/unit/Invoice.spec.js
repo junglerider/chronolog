@@ -22,6 +22,19 @@ describe('Invoice report', () => {
     })).toBe('')
   })
 
+  it.each([
+    ['en', 'forty-two'],
+    ['de', 'zweiundvierzig'],
+    ['fr', 'quarante-deux'],
+    ['es', 'cuarenta y dos'],
+    ['it', 'quarantadue']
+  ])('spells invoice amounts in %s', (language, expected) => {
+    expect(Invoice.computed.writtenAmount.call({
+      invoice: { grand_total: 42 },
+      $getLanguage: () => language
+    })).toBe(expected)
+  })
+
   it('loads the current session before checking invoice access', async () => {
     const sessionUser = {
       id: 1,

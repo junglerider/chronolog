@@ -2,7 +2,7 @@ import express = require('express')
 import { Application, Request, Response, NextFunction } from 'express'
 import cors = require('cors')
 import history = require('connect-history-api-fallback')
-import rateLimit from 'express-rate-limit'
+import { rateLimit } from 'express-rate-limit'
 import * as config from './config.json'
 import * as Logger from 'bunyan'
 
@@ -161,7 +161,7 @@ class App {
     // rate limit login
     this.app.use ('/auth/login', rateLimit({
       windowMs: 60 * 1000,
-      max: config.login_rate_limit || 5
+      limit: config.login_rate_limit || 5
     }))
 
     // authentication
@@ -312,7 +312,7 @@ class App {
     // rate limit API calls
     this.app.use ('/api', rateLimit({
       windowMs: 60 * 1000,
-      max: config.api_rate_limit || 100
+      limit: config.api_rate_limit || 100
     }))
 
     this.app.use ('/api', api)
